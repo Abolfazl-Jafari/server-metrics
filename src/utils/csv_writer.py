@@ -1,23 +1,18 @@
-import csv
-import os
 from pathlib import Path
+import csv
 
-#محل ذخیره سازی فایل 
-csv_path = Path("data/metrics.csv")
+# مسیر پیش‌فرض فایل CSV
+CSV_PATH = Path("data/metrics.csv")
 
-def write_row(row: dict):
+def write_row(row: dict, path: Path = CSV_PATH):
     """
-    csv شامل داده های متریک
+    یک دیکشنری row (با کلیدهای ثابت) را به CSV اضافه می‌کنه.
     """
-    csv_path.parent.mkdir(parents=True,exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    file_exists = path.exists()
 
-    file_exists = csv_path.is_file()
-    
-    with open(csv_path, "a" , newline="") as f:
+    with path.open("a", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=row.keys())
-        
-
         if not file_exists:
             writer.writeheader()
-
         writer.writerow(row)
