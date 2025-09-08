@@ -10,12 +10,17 @@ def load_csv(path: Path) -> pd.DataFrame:
     return df.sort_values("timestamp").reset_index(drop=True)
 
 def resample(df: pd.DataFrame, rule: str = "1T") -> pd.DataFrame:
+    # اگر کاربر گفت raw، اصلاً resample نکن و همان داده خام را برگردان
+    if str(rule).lower() == "raw":
+        return df
+
     df["timestamp"] = pd.to_datetime(df["timestamp"], utc=True, errors="coerce")
     return (
         df.resample(rule, on="timestamp")
           .mean(numeric_only=True)
           .reset_index()
     )
+
 
 def plot_metric(df: pd.DataFrame, metric: str, outdir: Path):
     outdir.mkdir(parents=True, exist_ok=True)
