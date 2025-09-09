@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  logger:
+    build:
+      context: .
+      dockerfile: Dockerfile.logger
+    container_name: server-metrics-logger
+
+  analyzer:
+    build:
+      context: .
+      dockerfile: Dockerfile.analyzer
+    container_name: server-metrics-analyzer
+
